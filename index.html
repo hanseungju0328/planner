@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planner | AI Study Planner</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ================= Sidebar ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-circle">P</div>
+            <h1>Planner</h1>
+        </div>
+
+        <nav>
+
+            <button class="menu active">
+                🏠 Dashboard
+            </button>
+
+            <button class="menu">
+                📅 Calendar
+            </button>
+
+            <button class="menu">
+                ✅ Tasks
+            </button>
+
+            <button class="menu">
+                📊 Analytics
+            </button>
+
+            <button class="menu">
+                🤖 AI Planner
+            </button>
+
+            <button class="menu">
+                ⚙ Settings
+            </button>
+
+        </nav>
+
+        <div class="profile">
+
+            <div class="avatar">
+                H
+            </div>
+
+            <div>
+                <h3>한승주</h3>
+                <p>Student</p>
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- ================= Main ================= -->
+
+    <main class="dashboard">
+
+        <header>
+
+            <div>
+
+                <h2>안녕하세요 👋</h2>
+
+                <p>
+                    오늘도 목표를 하나씩 달성해 봅시다.
+                </p>
+
+            </div>
+
+            <button class="addBtn">
+                + 일정 추가
+            </button>
+
+        </header>
+
+        <section class="cards">
+
+            <div class="card">
+
+                <h3>오늘의 일정</h3>
+
+                <ul>
+
+                    <li>📖 수학 문제집</li>
+
+                    <li>🧪 화학 수행평가</li>
+
+                    <li>📘 영어 단어</li>
+
+                </ul>
+
+            </div>
+
+            <div class="card">
+
+                <h3>공부 진행률</h3>
+
+                <div class="progress">
+
+                    <div class="bar"></div>
+
+                </div>
+
+                <h2>62%</h2>
+
+            </div>
+
+        </section>
+
+        <section class="todo">
+
+            <h2>Today's Tasks</h2>
+
+            <div class="task">
+
+                <input type="checkbox">
+
+                <span>수학 문제집 30페이지</span>
+
+            </div>
+
+            <div class="task">
+
+                <input type="checkbox">
+
+                <span>화학 발표 준비</span>
+
+            </div>
+
+            <div class="task">
+
+                <input type="checkbox">
+
+                <span>영어 단어 암기</span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ================= AI ================= -->
+
+    <aside class="assistant">
+
+        <h2>🤖 Planner AI</h2>
+
+        <div class="chat">
+
+            <div class="ai">
+
+                안녕하세요.
+
+                <br><br>
+
+                오늘은 화학 수행평가를 먼저 끝내는 것을 추천합니다.
+
+                <br><br>
+
+                예상 공부시간은
+
+                <b>3시간 20분</b>입니다.
+
+            </div>
+
+        </div>
+
+        <div class="inputBox">
+
+            <input
+                type="text"
+                placeholder="AI에게 질문해보세요..."
+            >
+
+            <button>
+
+                ➤
+
+            </button>
+
+        </div>
+
+    </aside>
+
+</div>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
