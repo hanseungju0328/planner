@@ -1,0 +1,86 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Tempo · 겨울방학 시간표</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101215;color:#f3f5f7;font:16px system-ui,sans-serif;letter-spacing:-.03em;--green:#acfacf;--border:#303339}header,main{max-width:1190px;margin:auto;padding:0 4%}header,.row,nav,.entry{display:flex;align-items:center;justify-content:space-between;gap:10px}header{height:77px;border-bottom:1px solid var(--border)}strong{font-size:24px;letter-spacing:-1px}i{display:inline-block;background:var(--green);width:6px;height:22px;transform:skew(-18deg);border-radius:2px;box-shadow:9px 0 var(--green),18px 0 var(--green);margin:0 30px 0 4px;vertical-align:-2px}button,input{background:#24272c;color:inherit;border:1px solid #383b41;padding:10px 14px;border-radius:10px;font:inherit;font-size:14px;cursor:pointer;color-scheme:dark}button:hover{filter:brightness(1.24)}h1{font-size:30px;margin:0}h2{font-size:18px;margin:0}small,p,.muted{font-size:14px;color:#a4abb5}p{line-height:1.6;margin:10px 0 0}.heading{margin:31px 0 21px}nav,article,aside section,dialog{background:#191c20;border:1px solid var(--border);border-radius:19px;padding:23px}nav{padding:9px;gap:4px;margin-bottom:20px}nav button{flex:1;border:none;background:none;color:#aeb4bf;padding:11px 0}nav b{display:block;font-size:20px;margin-top:4px}.active,.primary{background:var(--green);color:#112e23;font-weight:700;border:none}.layout{display:grid;grid-template-columns:1.85fr 1fr;gap:20px;align-items:start;padding-bottom:50px}aside{display:grid;gap:18px}.entry{justify-content:start;padding:7px 0;gap:14px}.entry time{font:14px monospace;color:#bdc3cd;width:47px}.block{flex:1;display:flex;justify-content:space-between;align-items:center;border-radius:9px;background:color-mix(in srgb,var(--c) 12%,#17191e);border-left:4px solid var(--c);padding:14px;color:var(--c);font-weight:600}.block span{font-size:14px;font-weight:500}.rest .block{padding:2px 14px;background:none;border-color:#393d42;color:#959da8;font-size:14px}article .row{margin-bottom:15px}.clock{font-size:clamp(36px,4vw,54px);font-weight:550;font-variant-numeric:tabular-nums;letter-spacing:.02em;margin:13px 0}#status{color:var(--green);font-size:14px;margin-bottom:16px}.wide{width:100%;padding:13px}.bar{display:flex;height:14px;gap:3px;overflow:hidden;border-radius:5px;margin:19px 0}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:9px}.stat{margin:14px 0;font-size:15px}.stat span:last-child{font-variant-numeric:tabular-nums}.total{font-size:29px;margin-top:17px}.link{border:0;padding:5px;background:none;color:var(--green)}dialog{color:white;width:min(510px,96vw);max-height:90vh}dialog::backdrop{background:#000a}label{display:block;margin:13px 0;font-size:14px}input{min-width:0;padding:9px;width:100%}label input{margin-top:6px}.lesson{display:grid;grid-template-columns:1fr 1fr 1fr 35px;gap:5px;margin:7px 0}.lesson button{padding:4px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px}hr{border:0;border-top:1px solid var(--border);margin:20px 0}.tools{display:flex;gap:6px}.tools button{padding:8px 13px}#geo button{margin-top:9px}#geo{font-size:14px}#summary{margin-bottom:15px}button:disabled{opacity:.3}
+@media(max-width:850px){.layout{grid-template-columns:1.45fr 1fr}article,aside section{padding:16px}.layout{gap:12px}.entry{gap:5px}.block{font-size:14px;padding:12px 8px}.block span{font-size:13px}}
+@media(max-width:680px){.layout,aside{display:contents}main{display:flex;flex-direction:column;gap:14px;padding-bottom:25px}article{order:2}#allocation{order:3}nav{margin:0;padding:5px}.heading{margin:8px 0 0}h1{font-size:23px}header{height:62px}.clock{font-size:34px;margin:6px 0}nav button{padding:7px 0}nav b{font-size:17px}header small{display:none}.tools button{padding:7px 10px}}
+</style>
+<header><strong><i></i>Tempo</strong><small>겨울방학　2027. 1. 1 – 2. 14</small><button onclick="settings()">시간표 설정</button></header>
+<main><div class="row heading"><h1 id="title"></h1><div class=tools><button aria-label="이전 주" id=prev onclick="move(-7)">‹</button><button onclick="selectDay(today())">오늘</button><button aria-label="다음 주" id=next onclick="move(7)">›</button></div></div><nav id=week></nav>
+<div class=layout><article><div class=row><h2>추천 시간표</h2><small id=academy></small></div><div id=list></div></article>
+<aside><section><div class=row><h2>독서실 타이머</h2><small>오늘</small></div><div class=clock id=clock>00:00:00</div><div id=status>위치 등록 필요</div><div id=geo></div></section>
+<section id=allocation><div class=row><h2>자습 시간 배분</h2><button class=link onclick="settings()">목표 수정</button></div><div id=summary></div><div id=stats></div><p id=note></p></section></aside></div></main>
+<dialog id=modal><form id=form><div class=row><h2>시간표 설정</h2><button type=button onclick="modal.close()">닫기</button></div><div id=fields></div><hr><h2>매주 반복하는 학원 일정</h2><p>종료 시각은 비워두면 하루 끝까지 확보해.</p><div id=lessons></div><button type=button onclick="addLesson([1,540,600,'수학'])">＋ 일정 추가</button><hr><button class="wide primary">저장하고 다시 배분</button></form></dialog>
+<script>
+const $=id=>document.getElementById(id),days='일월화수목금토',names=['미적분Ⅱ','기하','대학물리학','화학Ⅱ','전람회 연구','학원','휴식'],colors=['#acfacf','#5ed9c2','#92bbff','#c8a1ff','#ffd58a','#ffab91','#aaa'],base=Date.UTC(2027,0,1),day=86400000,date=n=>new Date(base+n*day),today=()=>Math.floor((Date.now()+32400000-base)/day),pad=n=>String(n).padStart(2,'0'),fmt=n=>pad(Math.floor(n/60))+':'+pad(n%60),mins=s=>+s.slice(0,2)*60+ +s.slice(-2),dur=n=>[n>=60?Math.floor(n/60)+'시간':'',n%60?n%60+'분':n?'':'0분'].join(' ').trim()
+let cfg=JSON.parse(localStorage.tempo||'null')||{start:480,end:1350,goal:[120,120,180,180,35],classes:[]},selected
+function plan(d){
+let {start,end,goal}=cfg,events=cfg.classes.filter(a=>a[0]==d).map(([,s,e,n])=>[s,e??Math.max(end,s+1),5,n+' 학원'+(e?'':' · 종료 미정')]),used=goal.map(()=>0)
+function free(s,e){return !events.some(([a,b])=>s<b&&e>a)}
+for(let t of [750,1080]){
+let slots=[];for(let a=Math.max(start,t-120);a<=Math.min(end-45,t+150);a+=5)if(free(a,a+45))slots.push(a)
+let a=slots.sort((x,y)=>Math.abs(x-t)-Math.abs(y-t))[0];if(a!=null)events.push([a,a+45,6,t==750?'점심':'저녁'])}
+let gaps=[],cursor=start
+for(let [s,e] of events.sort((a,b)=>a[0]-b[0])){if(s>cursor)gaps.push([cursor,Math.min(end,s)]);cursor=Math.max(cursor,e)}
+if(cursor<end)gaps.push([cursor,end])
+let order=[0,2,3,1,4]
+for(let [a,b] of gaps)while(b-a>=10){
+let i=order.filter(i=>goal[i]-used[i]>=5).sort((x,y)=>used[x]/goal[x]-used[y]/goal[y])[0]
+if(i==null)break
+let n=Math.floor(Math.min(80,b-a,goal[i]-used[i])/5)*5
+events.push([a,a+n,i,names[i]]);used[i]+=n;a+=n;order.push(...order.splice(order.indexOf(i),1))
+if(b-a>=10){events.push([a,a+10,6,'휴식']);a+=10}}
+return {events:events.sort((a,b)=>a[0]-b[0]),used}}
+function move(n){selectDay(selected+n)}
+function selectDay(n){
+selected=Math.max(0,Math.min(44,n));let dt=date(selected),d=dt.getUTCDay(),first=selected-(d+6)%7
+$('title').textContent=(dt.getUTCMonth()+1)+'월 '+dt.getUTCDate()+'일 '+days[d]+'요일'
+$('prev').disabled=first<=0;$('next').disabled=first+7>44
+$('week').innerHTML=Array.from({length:7},(_,j)=>{let k=first+j,t=date(k);return '<button '+(k<0||k>44?'disabled':'')+' class="'+(k===selected?'active':'')+'" onclick="selectDay('+k+')">'+days[t.getUTCDay()]+'<b>'+t.getUTCDate()+'</b></button>'}).join('')
+let {events,used}=plan(d),sum=a=>a.reduce((x,y)=>x+y,0),total=sum(used),missing=sum(cfg.goal)-total
+$('academy').textContent='학원 '+events.filter(x=>x[2]==5).length+'회'
+$('list').innerHTML=events.map(([a,b,i,n])=>'<div class="entry '+(i==6?'rest':'')+'"><time>'+fmt(a)+'</time><div class=block style="--c:'+colors[i]+'">'+n+'<span>'+(n.includes('미정')?'':fmt(b)+'까지')+'</span></div></div>').join('')
+$('summary').innerHTML='<div class=total>'+dur(total)+' <small>/ '+dur(sum(cfg.goal))+'</small></div><div class=bar>'+used.map((v,i)=>'<div style="flex:'+v+';background:'+colors[i]+'"></div>').join('')+'</div>'
+$('stats').innerHTML=used.map((v,i)=>'<div class="row stat"><span><span class=dot style="background:'+colors[i]+'"></span>'+names[i]+'</span><span>'+dur(v)+' <small>/ '+dur(cfg.goal[i])+'</small></span></div>').join('')
+$('note').textContent=(missing?'목표보다 '+dur(missing)+' 짧게 배분했어. ':'목표 시간을 모두 배분했어. ')+'학원과 식사·휴식은 자습에서 제외해. 수학은 정석 기준이야.'}
+selectDay(today())
+function addLesson([d,a,b,n]){
+let el=document.createElement('div');el.className='lesson'
+el.innerHTML='<select aria-label="요일 및 학원" style="background:#25282e;color:white;border-radius:8px">'+[...'월화수목금토일'].flatMap(day=>['수학','과학'].map(sub=>'<option '+(days[d]==day&&n==sub?'selected':'')+'>'+day+' '+sub+'</option>')).join('')+'</select><input aria-label="시작" required type=time value="'+fmt(a)+'"><input aria-label="종료" type=time value="'+(b?fmt(b):'')+'"><button aria-label="삭제" type=button onclick="this.parentNode.remove()">×</button>'
+$('lessons').append(el)}
+function settings(){
+$('fields').innerHTML='<div class=pair><label>시작<input type=time required value="'+fmt(cfg.start)+'"></label><label>종료<input type=time required value="'+fmt(cfg.end)+'"></label></div><p>과목별 목표 시간 (분)</p><div class=pair>'+cfg.goal.map((v,i)=>'<label>'+names[i]+'<input required type=number min=0 max='+(i==4?60:600)+' step=5 value='+v+'></label>').join('')+'</div>'
+$('lessons').innerHTML='';cfg.classes.forEach(addLesson);$('modal').showModal()}
+$('form').onsubmit=e=>{
+e.preventDefault();let [a,b,...g]=[...$('fields').querySelectorAll('input')].map(x=>x.value),classes=[]
+if(a>=b)return alert('종료 시간을 시작 시간 이후로 지정해 줘.')
+for(let el of $('lessons').children){let [n,s,t]=[...el.children].map(x=>x.value),d=days.indexOf(n[0]),start=mins(s),end=t?mins(t):null
+if((t&&s>=t)||classes.some(([j,x,y])=>j==d&&x<(end??1440)&&start<(y??1440)))return alert('학원 시간의 순서와 중복을 확인해 줘.')
+classes.push([d,start,end,n.slice(2)])}
+cfg={start:mins(a),end:mins(b),goal:g.map(Number),classes};localStorage.tempo=JSON.stringify(cfg);$('modal').close();selectDay(selected)}
+let home=JSON.parse(localStorage.studyPlace||'null'),paused=localStorage.stopped=='1',inside=false,last=0,epoch=0,previous=Date.now(),pending=false
+function paint(){
+$('geo').innerHTML=home?'<button class="wide primary" onclick="pauseTimer()">'+(paused?'자동 측정 재개':'일시정지')+'</button><div class=row><small>반경 100m · 이 기기에 저장</small><button class=link onclick="removePlace()">위치 삭제</button></div>':'<button class="wide primary" onclick="locate(true)">현재 위치를 독서실로 등록</button><p>위치는 이 브라우저에만 저장해. 화면을 켜고 이 탭을 열어 둬.</p>'}
+function stop(msg){inside=false;last=0;$('status').textContent=msg}
+function removePlace(){if(!confirm('저장한 위치를 지우고 자동 측정을 끌까?'))return;epoch++;pending=false;home=null;delete localStorage.studyPlace;stop('위치 등록 필요');paint()}
+function pauseTimer(){epoch++;pending=false;paused=!paused;localStorage.stopped=paused?'1':'0';stop(paused?'일시정지됨':'위치 확인 중');paint();if(!paused)locate()}
+function locate(register=false){
+if(pending||document.hidden||(!register&&(!home||paused)))return
+if(!navigator.geolocation)return stop('이 브라우저에서는 위치 확인이 어려워.')
+let id=++epoch;pending=true;if(!inside)stop('위치 확인 중…')
+navigator.geolocation.getCurrentPosition(({coords:c,timestamp})=>{
+if(id!==epoch)return;pending=false
+if(c.accuracy>100||Date.now()-timestamp>45000)return stop('위치 오차가 커서 대기 중 · 창가에서 다시 시도')
+let point=[c.latitude,c.longitude]
+if(register){home=point;localStorage.studyPlace=JSON.stringify(point);paused=false;localStorage.stopped='0';paint()}
+let distance=111195*Math.hypot(point[0]-home[0],(point[1]-home[1])*Math.cos(home[0]*Math.PI/180))
+if(distance>100)return stop('독서실 밖 · 자동 정지')
+if(!inside)previous=Date.now();inside=true;last=Date.now();$('status').textContent='● 독서실 안 · 자동 측정 중'
+},err=>{if(id!==epoch)return;pending=false;stop(err.code===1?'위치 권한 필요 · 브라우저 설정을 확인해 줘.':'위치 수신 실패 · 측정 대기 중')},{enableHighAccuracy:true,timeout:14000,maximumAge:0})}
+function tick(){
+let now=Date.now(),key='time'+today(),v=Number(localStorage.getItem(key)||0)
+if(inside&&now-last>45000)stop('위치 재확인 중')
+if(inside&&!document.hidden&&!paused&&now-previous<4000){v+=Math.max(0,now-previous);localStorage.setItem(key,v)}
+previous=now;let n=Math.floor(v/1000);$('clock').textContent=fmt(Math.floor(n/60))+':'+pad(n%60)}
+document.addEventListener('visibilitychange',()=>{epoch++;pending=false;if(home&&!paused){stop('위치 확인 대기');if(!document.hidden)locate()}})
+paint();tick();if(home&&paused)stop('일시정지됨');locate();setInterval(tick,1000);setInterval(()=>locate(),20000)
+</script></html>
